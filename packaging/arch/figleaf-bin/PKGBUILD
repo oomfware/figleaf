@@ -1,5 +1,5 @@
 pkgname=figleaf-bin
-pkgver=0.0.0
+pkgver=0.1.0
 pkgrel=1
 pkgdesc='Blur and redact parts of an image (prebuilt)'
 arch=('any')
@@ -16,7 +16,7 @@ depends=(
 provides=('figleaf')
 conflicts=('figleaf')
 source=("$url/releases/download/v$pkgver/figleaf-v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('7e174064319ee6be2cb64475462d3b9568423adef92624b3e065ac66bed13fa7')
 
 package() {
 	cd "figleaf-v$pkgver"
