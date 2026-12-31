@@ -1,0 +1,25 @@
+pkgname=figleaf-bin
+pkgver=0.0.0
+pkgrel=1
+pkgdesc='Blur and redact parts of an image (prebuilt)'
+arch=('any')
+url='https://github.com/oomfware/figleaf'
+license=('0BSD')
+depends=(
+	'gdk-pixbuf2'
+	'gjs'
+	'glib2'
+	'graphene'
+	'gtk4'
+	'libadwaita'
+)
+provides=('figleaf')
+conflicts=('figleaf')
+source=("$url/releases/download/v$pkgver/figleaf-v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+	cd "figleaf-v$pkgver"
+	DESTDIR="$pkgdir" PREFIX=/usr ./scripts/install.sh
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

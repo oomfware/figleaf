@@ -1,0 +1,40 @@
+{
+	"name": "figleaf",
+	"version": "0.0.0",
+	"private": true,
+	"description": "blur and redact parts of an image",
+	"license": "0BSD",
+	"type": "module",
+	"scripts": {
+		"build": "oxlint && rolldown -c",
+		"dev": "rolldown -c --watch",
+		"fmt": "oxfmt",
+		"lint": "oxlint",
+		"release": "bumpp",
+		"start": "gjs -m dist/main.js",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@girs/adw-1": "^5.6.0",
+		"@girs/gdk-4.0": "^5.6.0",
+		"@girs/gdkpixbuf-2.0": "^5.6.0",
+		"@girs/gio-2.0": "^5.6.0",
+		"@girs/gjs": "^5.6.0",
+		"@girs/glib-2.0": "^5.6.0",
+		"@girs/gobject-2.0": "^5.6.0",
+		"@girs/graphene-1.0": "^5.6.0",
+		"@girs/gsk-4.0": "^5.6.0",
+		"@girs/gtk-4.0": "^5.6.0",
+		"@mary-ext/simple-event-emitter": "^1.1.0"
+	},
+	"devDependencies": {
+		"@mary-ext/oxlint-rules": "^0.1.2",
+		"@oomfware/vitest-plugin-gjs": "^0.1.0",
+		"bumpp": "^12.3.0",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.99.0",
+		"rolldown": "^1.6.0",
+		"tsrs": "7.1.0",
+		"vitest": "^5.1.2"
+	}
+}

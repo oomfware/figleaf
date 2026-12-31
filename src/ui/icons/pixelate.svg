@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+	<g fill="url(#gpa:foreground) #2e3436">
+		<path d="M4 2h2v4H2V4a2 2 0 0 1 2-2zM10 2h2a2 2 0 0 1 2 2v2h-4zM6 6h4v4H6zM2 10h4v4H4a2 2 0 0 1-2-2zM10 10h4v2a2 2 0 0 1-2 2h-2z"/>
+		<path fill-opacity="0.35" d="M6 2h4v4H6zM2 6h4v4H2zM10 6h4v4h-4zM6 10h4v4H6z"/>
+	</g>
+</svg>

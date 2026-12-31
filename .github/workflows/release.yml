@@ -1,0 +1,104 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    steps:
+      - name: install what tests use
+        run: |
+          pacman -Syu --noconfirm --needed \
+            gdk-pixbuf2 gjs libatomic
+
+      - uses: actions/checkout@v7
+
+      - uses: jdx/mise-action@v5
+
+      - name: install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: test
+        run: pnpm run test
+
+  release:
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: jdx/mise-action@v5
+
+      - name: install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: build
+        run: pnpm run build
+
+      - name: package
+        id: package
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            version="${GITHUB_REF_NAME}"
+          else
+            version="dev-${GITHUB_SHA::7}"
+          fi
+          name="figleaf-${version}"
+          archive="${name}.tar.gz"
+
+          mkdir -p "release/${name}/scripts"
+          cp -r LICENSE data dist "release/${name}"
+          cp scripts/install.sh "release/${name}/scripts"
+          cd release
+          tar -czf "${archive}" --owner=0 --group=0 "${name}"
+          rm -r "${name}"
+          sha256sum "${archive}" > SHA256SUMS
+
+          echo "archive=${archive}" >> "${GITHUB_OUTPUT}"
+
+      - name: upload workflow artifact
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: figleaf
+          path: release/*
+
+      - name: publish GitHub release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "release/${ARCHIVE}" release/SHA256SUMS \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes
+
+      # versions of Arch packages can't contain hyphens, which leaves out prereleases
+      - name: update PKGBUILD
+        if: github.ref_type == 'tag' && !contains(github.ref_name, '-')
+        run: |
+          pkgbuild=packaging/arch/figleaf-bin/PKGBUILD
+          checksum="$(cut -d' ' -f1 release/SHA256SUMS)"
+
+          git fetch --depth=1 origin trunk
+          git switch -C trunk FETCH_HEAD
+          sed -i \
+            -e "s/^pkgver=.*/pkgver=${GITHUB_REF_NAME#v}/" \
+            -e 's/^pkgrel=.*/pkgrel=1/' \
+            -e "s/^sha256sums=.*/sha256sums=('${checksum}')/" \
+            "${pkgbuild}"
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: update PKGBUILD to ${GITHUB_REF_NAME}" "${pkgbuild}"
+          git push origin trunk

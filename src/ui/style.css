@@ -1,0 +1,11 @@
+.drop-area:drop(active) {
+	box-shadow: none;
+}
+
+.drop-page {
+	margin: 12px;
+	border: 2px dashed color-mix(in srgb, currentColor var(--dim-opacity), transparent);
+	border-radius: 12px;
+	background-color: color-mix(in srgb, var(--accent-bg-color) 8%, transparent);
+	color: var(--accent-color);
+}

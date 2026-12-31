@@ -1,0 +1,32 @@
+{
+	"compilerOptions": {
+		"target": "esnext",
+		"lib": ["esnext"],
+		"types": [
+			"@girs/gjs",
+			"@girs/gjs/dom",
+			"@girs/gio-2.0",
+			"@girs/glib-2.0",
+			"@girs/gobject-2.0",
+			"@girs/gdk-4.0",
+			"@girs/gdkpixbuf-2.0",
+			"@girs/graphene-1.0",
+			"@girs/gsk-4.0",
+			"@girs/gtk-4.0",
+			"@girs/adw-1"
+		],
+		"moduleDetection": "force",
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"resolveJsonModule": true,
+		"allowImportingTsExtensions": true,
+		"strict": true,
+		"noUnusedLocals": true,
+		"isolatedModules": true,
+		"erasableSyntaxOnly": true,
+		"verbatimModuleSyntax": true,
+		"skipLibCheck": true,
+		"noEmit": true
+	},
+	"include": ["src"]
+}
